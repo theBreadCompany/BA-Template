@@ -33,7 +33,7 @@
 ) = {
   
   // Set the document's basic properties.
-    set document(
+  set document(
     author: author, 
     title: title, 
     keywords: keywords, 
@@ -45,9 +45,12 @@
     number-align: end,
   )
   set cite(style: "chicago-author-date")
-  set par(justify:true)
+  set par(justify:true, leading: 1.5em)
+  let serif_font = "Times New Roman";
+  let sans_font = "Noto Sans";
   set text(
-    font: "Libre Baskerville", 
+    font: serif_font, 
+    size: 12pt,
     lang: "de",
     hyphenate: false
   )
@@ -79,7 +82,7 @@
   // Title page.
   v(0.6fr)
   // Titel
-  align(center, par(text(2em, weight: 700, "Fackpraktische Dokumentation zur Bachelorthesis mit dem vorläufigen Thema: ", hyphenate: false), justify: false) + text(title))
+  align(center, par(text(38pt, font: sans_font, weight: 700, fill: blue, "Fackpraktische Dokumentation zur Bachelorthesis mit dem vorläufigen Thema: " + linebreak() + linebreak() + text(30pt, title), hyphenate: false), justify: false))
   v(1.2em, weak: true)
   if logo != none {
     align(center, image("images/BA_Logo.jpg", width: 60%))
@@ -87,20 +90,21 @@
   v(2.6fr)
 
   // Authoren.
-  align(center, text(1.1em, weight: "bold", author + " (" + matrikelnummer + ")"))
+  align(center, text(1.1em, font: sans_font, weight: "bold", author + " (" + matrikelnummer + ")"))
 
   v(1.5fr)
 
   //Beschreibung
-  align(center, text("Diese fachpraktische Ausarbeitung wurde erstellt im Rahmen der"))
-  align(center, text(modul, weight: "bold"))
+  align(center, text(font: sans_font, "Diese fachpraktische Ausarbeitung wurde erstellt im Rahmen der"))
+  align(center, text(modul, font: sans_font, weight: "bold"))
   v(1.5fr)
 
-  align(center, "Anzahl der Wörter: " + [#word-count-of(body).words])
+  align(center, text(font: sans_font, "Anzahl der Wörter: " + [#word-count-of(body).words]))
   
   //Datum
-  align(center, text(1.1em, "Datum: " + date))
+  align(center, text(1.1em, font: sans_font, "Datum: " + date))
   v(2.4fr)
+
 if sperrvermerk == true {
     pagebreak()
     heading(
@@ -113,7 +117,7 @@ if sperrvermerk == true {
   }
 
   if genderhinweis == true {
-    pagebreak()
+    //pagebreak()
     heading(
       outlined: false,
       numbering: none,
@@ -136,7 +140,7 @@ if sperrvermerk == true {
   }
 
   // Table of contents.
-  pagebreak()
+  //pagebreak()
   outline(
     depth: 3,
     indent: auto,
@@ -257,7 +261,7 @@ if sperrvermerk == true {
       "literatur.bib")
   }
 
-  pagebreak()
+  //pagebreak()
   set page(numbering: none)
   align(left)[
     #heading(
@@ -265,7 +269,7 @@ if sperrvermerk == true {
       numbering: none,
       text("Eidesstattliche Erklärung")
     )
-  Hiermit erklären ich, dass diese Bachelorarbeit selbständig verfasst und keine anderen als die angegebenen Quellen und Hilfsmittel benutzt und die aus fremden Quellen direkt oder indirekt übernommenen Gedanken als solche kenntlich gemacht habe. Die Arbeit oder Teile hieraus wurde und wird keiner anderen Stelle oder anderen Person im Rahmen einer Prüfung vorgelegt. Ich versichern zudem, dass keine sachliche Übereinstimmung mit einer im Rahmen eines vorangegangenen Studiums angefertigten Seminar-, Diplom- oder Abschlussarbeit sowie Bachelorthesis besteht.
+  Hiermit erkläre ich, dass diese Arbeit selbständig verfasst und keine anderen als die angegebenen Quellen und Hilfsmittel benutzt und die aus fremden Quellen direkt oder indirekt übernommenen Gedanken als solche kenntlich gemacht habe. Die Arbeit oder Teile hieraus wurde und wird keiner anderen Stelle oder anderen Person im Rahmen einer Prüfung vorgelegt. Ich versichern zudem, dass keine sachliche Übereinstimmung mit einer im Rahmen eines vorangegangenen Studiums angefertigten Seminar-, Diplom- oder Abschlussarbeit sowie Bachelorthesis besteht.
   ]
 
   grid(
