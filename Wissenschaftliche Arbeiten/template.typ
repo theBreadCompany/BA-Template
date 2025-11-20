@@ -1,7 +1,6 @@
 #import "/lib/import.typ": *
 #import "glossar.typ": Glossar
 #import "acronyms.typ": Acronyms
-#import "lib/shared-lib.typ": *
 
 #let project(
   //Settings der Template
@@ -261,14 +260,18 @@
       numbering: none,
       text("Eidesstattliche Erklärung")
     )
-  Hiermit erklären ich, dass diese Bachelorarbeit selbständig verfasst und keine anderen als die angegebenen Quellen und Hilfsmittel benutzt und die aus fremden Quellen direkt oder indirekt übernommenen Gedanken als solche kenntlich gemacht habe. Die Arbeit oder Teile hieraus wurde und wird keiner anderen Stelle oder anderen Person im Rahmen einer Prüfung vorgelegt. Ich versichern zudem, dass keine sachliche Übereinstimmung mit einer im Rahmen eines vorangegangenen Studiums angefertigten Seminar-, Diplom- oder Abschlussarbeit sowie Bachelorthesis besteht.
+  Hiermit erkläre ich, dass diese Bachelorarbeit selbständig verfasst und keine anderen als die angegebenen Quellen und Hilfsmittel benutzt und die aus fremden Quellen direkt oder indirekt übernommenen Gedanken als solche kenntlich gemacht habe. Die Arbeit oder Teile hieraus wurde und wird keiner anderen Stelle oder anderen Person im Rahmen einer Prüfung vorgelegt. Ich versichern zudem, dass keine sachliche Übereinstimmung mit einer im Rahmen eines vorangegangenen Studiums angefertigten Seminar-, Diplom- oder Abschlussarbeit sowie Bachelorthesis besteht.
   ]
 
   grid(
-      columns: (1fr),
-        v(3.5em),
-        line(length: 100%),
-        v(1em),
-        "Datum, Unterschrift von " + author
+    columns: (1fr),
+    ..for author in authors {
+      (
+      v(3.5em),
+      line(length: 100%),
+      v(1em),
+      "Datum, Unterschrift von " + author.name
     )
+    }
+  )
 }
