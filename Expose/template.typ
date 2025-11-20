@@ -11,6 +11,11 @@
   keywords: (),
   description: "",
   studiengruppe: "",
+  kontaktdaten: (
+    "",
+    "",
+    "",
+  ),
   matrikelnummer: "",
   akademischerGutachter: "",
   betrieblicherGutachter: "",
