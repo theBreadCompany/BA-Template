@@ -77,8 +77,8 @@
   show footnote.entry: set text(size: 10pt)
   show figure.caption: set text(size: 10pt)
   show math.equation: set text(weight: 400)
-  show heading: set text(size: 12pt, weight: "bold")
-  show heading.where(level: 1): set text(size: 14pt, weight: "bold")
+  show heading: set text(size: 12pt, weight: "bold", fill: rgb("#093a80"))
+  show heading.where(level: 1): set text(size: 14pt, weight: "bold", fill: rgb("#093a80"))
   show heading.where(level: 1): it => {
     if it.outlined == true and it.numbering == none {
       it
