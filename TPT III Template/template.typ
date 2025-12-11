@@ -1,4 +1,4 @@
-#import "/lib/import.typ": *
+#import "lib/import.typ": *
 #import "glossar.typ": Glossar
 #import "acronyms.typ": Acronyms
 #import "lib/shared-lib.typ": *
@@ -31,12 +31,12 @@
   genderhinweisText: [Zur besseren Lesbarkeit wird in dieser Ausarbeitung auf die gleichzeitige Verwendung geschlechtsspezifischer Sprachformen verzichtet. Sämtliche personenbezogenen Bezeichnungen gelten daher im Sinne der Gleichbehandlung für alle Geschlechter. Diese Vereinfachung dient ausschließlich der sprachlichen Klarheit und ist in keiner Weise als Wertung zu verstehen.],
   body,
 ) = {
-  
+
   // Set the document's basic properties.
   set document(
-    author: author, 
-    title: title, 
-    keywords: keywords, 
+    author: author,
+    title: title,
+    keywords: keywords,
     description: description,
   )
   set page(
@@ -49,7 +49,7 @@
   let serif_font = "Times New Roman";
   let sans_font = "Noto Sans";
   set text(
-    font: serif_font, 
+    font: serif_font,
     size: 12pt,
     lang: "de",
     hyphenate: false
@@ -59,12 +59,12 @@
     if it.outlined == true and it.numbering == none {
       it
     } else {
-      pagebreak() + it + linebreak() 
+      pagebreak() + it + linebreak()
     }
   }
 
-  show heading.where(level: 2) 
-  .or(heading.where(level: 3)) 
+  show heading.where(level: 2)
+  .or(heading.where(level: 3))
   .or(heading.where(level:4)): it => {
     linebreak() + it + linebreak()
   }
@@ -74,7 +74,7 @@
   show figure: it => {
     linebreak() + it + linebreak()
   }
-  
+
   init-acronyms(Acronyms)
   init-glossary(Glossar)
   set heading(numbering: "1.1",)
@@ -100,7 +100,7 @@
   v(1.5fr)
 
   align(center, text(font: sans_font, "Anzahl der Wörter: " + [#word-count-of(body).words]))
-  
+
   //Datum
   align(center, text(1.1em, font: sans_font, "Datum: " + date))
   v(2.4fr)
@@ -135,7 +135,7 @@ if sperrvermerk == true {
       numbering: none,
       text(smallcaps[Vorwort / Danksagungen]),
     )
-    vorwortText  
+    vorwortText
     v(1.618fr)
   }
 
@@ -155,9 +155,9 @@ if sperrvermerk == true {
     pagebreak()
     pagecounter += 1
     heading(
-      "Abbildungsverzeichnis", 
+      "Abbildungsverzeichnis",
       numbering: none,
-      outlined: true, 
+      outlined: true,
       level: 1
     )
     linebreak()
@@ -166,14 +166,14 @@ if sperrvermerk == true {
       target: figure.where(kind: image)
     )
   }
-  
+
   if(tabellenverzeichnis == true) {
     pagebreak()
     pagecounter += 1
     heading(
-      "Tabellenverzeichnis", 
+      "Tabellenverzeichnis",
       numbering: none,
-      outlined: true, 
+      outlined: true,
       level: 1
     )
     linebreak()
@@ -218,7 +218,7 @@ if sperrvermerk == true {
   counter(page).update(1)
 
   body
-  
+
   set page(numbering: "I")
   counter(page).update(pagecounter  + 1)
 
@@ -233,7 +233,7 @@ if sperrvermerk == true {
     linebreak()
     include "anhang.typ"
   }
-  
+
   if(glossar == true){
     pagebreak()
     heading(
@@ -265,7 +265,7 @@ if sperrvermerk == true {
   set page(numbering: none)
   align(left)[
     #heading(
-      outlined: false, 
+      outlined: false,
       numbering: none,
       text("Eidesstattliche Erklärung")
     )
