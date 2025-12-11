@@ -1,4 +1,4 @@
-#import "/lib/import.typ": *
+#import "lib/import.typ": *
 #import "glossar.typ": Glossar
 #import "acronyms.typ": Acronyms
 #import "lib/shared-lib.typ": *
