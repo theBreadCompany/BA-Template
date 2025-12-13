@@ -1,4 +1,4 @@
-#import "/lib/import.typ": *
+#import "lib/import.typ": *
 #import "glossar.typ": Glossar
 #import "acronyms.typ": Acronyms
 #import "lib/shared-lib.typ": *
@@ -39,12 +39,12 @@
   genderhinweisText: [Zur besseren Lesbarkeit wird in dieser Ausarbeitung auf die gleichzeitige Verwendung geschlechtsspezifischer Sprachformen verzichtet. Sämtliche personenbezogenen Bezeichnungen gelten daher im Sinne der Gleichbehandlung für alle Geschlechter. Diese Vereinfachung dient ausschließlich der sprachlichen Klarheit und ist in keiner Weise als Wertung zu verstehen.],
   body,
 ) = {
-  
+
   // Set the document's basic properties.
     set document(
-    author: author, 
-    title: title, 
-    keywords: keywords, 
+    author: author,
+    title: title,
+    keywords: keywords,
     description: description,
   )
   set text(size: 12pt)
@@ -59,9 +59,9 @@
       )
     )],
     margin: (
-      left: 25mm, 
-      right: 25mm, 
-      top: 30mm, 
+      left: 25mm,
+      right: 25mm,
+      top: 30mm,
       bottom: 25mm
     ),
     numbering: none,
@@ -70,7 +70,7 @@
   set cite(style: "chicago-author-date")
   set par(justify:true)
   set text(
-    font: "Libre Baskerville", 
+    font: "Libre Baskerville",
     lang: "de",
     hyphenate: false
   )
@@ -83,12 +83,12 @@
     if it.outlined == true and it.numbering == none {
       it
     } else {
-      pagebreak(weak: true) + it + linebreak() 
+      pagebreak(weak: true) + it + linebreak()
     }
   }
 
-  show heading.where(level: 2) 
-  .or(heading.where(level: 3)) 
+  show heading.where(level: 2)
+  .or(heading.where(level: 3))
   .or(heading.where(level:4)): it => {
     it + linebreak()
   }
@@ -98,7 +98,7 @@
   show figure: it => {
     linebreak() + it + linebreak()
   }
-  
+
   init-acronyms(Acronyms)
   init-glossary(Glossar)
   set heading(numbering: "1.1",)
@@ -115,7 +115,7 @@
 
   //Beschreibung
   align(
-    center, 
+    center,
     text(
       size: 12pt,
       "Exposé erstellt im Rahmen des Bachelor Thesis Kolloquiums:"
@@ -123,14 +123,14 @@
   )
   v(1fr)
   align(
-    center, 
+    center,
     text(
       size: 12pt,
       datumDesKolloquiums
     )
   )
   v(1.5fr)
-  
+
   pad(
     top: 0.7em,
     grid(
@@ -179,7 +179,7 @@
       numbering: none,
       text(smallcaps[Vorwort / Danksagungen]),
     )
-    vorwortText  
+    vorwortText
     v(1.618fr)
   }
 
@@ -199,9 +199,9 @@
     pagebreak()
     pagecounter += 1
     heading(
-      "Abbildungsverzeichnis", 
+      "Abbildungsverzeichnis",
       numbering: none,
-      outlined: true, 
+      outlined: true,
       level: 1
     )
     linebreak()
@@ -210,14 +210,14 @@
       target: figure.where(kind: image)
     )
   }
-  
+
   if(tabellenverzeichnis == true) {
     pagebreak()
     pagecounter += 1
     heading(
-      "Tabellenverzeichnis", 
+      "Tabellenverzeichnis",
       numbering: none,
-      outlined: true, 
+      outlined: true,
       level: 1
     )
     linebreak()
@@ -262,7 +262,7 @@
   counter(page).update(1)
 
   body
-  
+
   set page(numbering: "I")
   counter(page).update(pagecounter  + 1)
 
@@ -277,7 +277,7 @@
     linebreak()
     include "anhang.typ"
   }
-  
+
   if(glossar == true){
     pagebreak()
     heading(
@@ -309,7 +309,7 @@
   set page(numbering: none)
   align(left)[
     #heading(
-      outlined: false, 
+      outlined: false,
       numbering: none,
       text("Eidesstattliche Erklärung")
     )

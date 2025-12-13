@@ -1,5 +1,5 @@
-#import "/lib/acronym-lib.typ": *
-#import "/lib/glossar-lib.typ": *
+#import "acronym-lib.typ": *
+#import "glossar-lib.typ": *
 #import "@preview/codelst:2.0.2": sourcecode
 #import "shared-lib.typ": *
 

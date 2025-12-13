@@ -8,7 +8,7 @@
 
   title: "Title der Arbeit",
   authors: (
-    (name: "Max Mustermann", Matrikelnummer: "123456"), 
+    (name: "Max Mustermann", Matrikelnummer: "123456"),
   ),
   keywords: ("PDF", "Ausarbeitung"),
   description: "",
@@ -20,22 +20,22 @@
   // genderhinweis: true,
   // abbildungsverzeichnis: true,
   // tabellenverzeichnis: true,
-  // codeverzeichnis: true
+  // codeverzeichnis: true,
   // abkürzungsverzeichnis: true,
-  // ahang: false,
+  // anhang: false,
   // glossar: true,
   // literaturverzeichnis: true,
-  
+
   // Texte
   // sperrvermerkText: [],
   // vorwortText: [],
   // genderhinweisText: [],
-  
+
 )
 
 // Hier wird die wirkliche Ausarbeitung geschrieben
 // Hinweis:
-// Titel sehen besser aus wenn sie nacher (und vorher) einen #linebreak() einfügen 
+// Titel sehen besser aus wenn sie nacher (und vorher) einen #linebreak() einfügen
 
 = Introduction
 
@@ -53,7 +53,7 @@
 )<Logo> //Hiermit wird ein aufrufbarer Link erstellt
 
 #figure(
-  table(columns: 2fr, row-gutter: 1)[Das ist eine Tabelle], 
+  table(columns: 2fr, row-gutter: 1)[Das ist eine Tabelle],
   caption: "Tabellenbeispiel"
 )<tabelle> //Hiermit wird ein aufrufbarer Link erstellt
 
