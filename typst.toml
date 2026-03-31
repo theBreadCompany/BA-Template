@@ -1,0 +1,18 @@
+[package]
+name = "ba-docs"
+version = "0.1.0"
+entrypoint = "lib.typ"
+authors = ["thebread <https://thetread.dev>"]
+license = "MIT"
+description = "Various documents for the Berufsakademie Rhein-Main."
+keywords = ["Berufsakademie", "Berufsakademie Rhein-Main"]
+categories = ["report", "thesis", "layout"]
+
+[template]
+path = "template"
+entrypoint = "main.typ"
+thumbnail = "thumbnail.png"
+
+[[tool.prequery.jobs]]
+name = "download"
+kind = "web-resource"
