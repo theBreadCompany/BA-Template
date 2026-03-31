@@ -1,4 +1,4 @@
-# BA-Template
+# clean-barm
 
 Dieses git Repository enthält das [Typst](https://typst.app/) Template für die Ausarbeitungen an der [Berufsakademie Rhein-Main](https://studenten.ba-rm.de/).
 Das ursprüngliche Template wurde von [GolemT](https://github.com/GolemT/ba-template) erstellt, dieses Repository enthält eine vereinheitlichte und überarbeitete Version davon und soll im Typst Universe veröffentlicht werden.
@@ -11,16 +11,22 @@ Das Repository enthält derzeit Templates für die folgenden Dokumente:
 
 ## Setup
 
-Das Template wird vsl. bald über das typst universe verfügbar und damit via `typst init @preview/ba-docs` nutzbar sein.
+Allgemein ist das Template mittels `typst init @preview/clean-barm` nutzbar.
 
-Solange das nicht der Fall ist muss das Paket manuell nach 
-- Linux: `${XDG_DATA_HOME:-~/.local/share}/typst/packages/local/ba-docs/1.0.0`
-- MacOS: `~/Library/Application Support/typst/packages/local/ba-docs/1.0.0`
-- Windows: `%APPDATA%\typst\packages\local\ba-docs\1.0.0`
+Für rein lokale Setups und zur Weiterentwicklung
+- Linux: `${XDG_DATA_HOME:-~/.local/share}/typst/packages/local/clean-barm/1.0.0`
+- MacOS: `~/Library/Application Support/typst/packages/local/clean-barm/1.0.0`
+- Windows: `%APPDATA%\typst\packages\local\clean-barm\1.0.0`
 
-geklont und mittels `typst init @local/ba-docs:1.0.0` initialisiert werden. Das ist auch das Setup für Weiterentwicklungen des Templates.
+geklont und mittels `typst init @local/clean-barm:1.0.0` initialisiert werden
 
 Alternativ dazu kann natürlich auch einfach das Repository an einen Wort der Wahl geklont oder von [als zip](https://git.thebread.dev/theBreadCompany/ba-template/archive/main.zip) heruntergeladen und extrahiert werden.
+
+Bei der lokalen Nutzung mittels `typst` erfolgt die Kompilierung weiterhin mittels `typst w main.typ`.
+
+Die in der main.typ hinterlegten Assets nutzen `prequery`, um die Assets nicht im Paket selbst hinterlegen zu müssen (was an der Lizenz scheitern würde). 
+Entweder kann das Tool installiert werden, um mittels `prequery main.typ` die benötigten Ressourcen automatisch zu pullen, oder manuell die Bilder heruntergeladen und abgelegt werden.
+*Infolge dieses Aufbaus kompiliert das erzeugte Template nicht automatisch!* Eine Fallback Option mit Erklärung ist deshalb ganz oben im Dokument hinterlegt.
 
 ### Neues Projekt in Typst anlegen
 
