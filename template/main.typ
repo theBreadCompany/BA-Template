@@ -7,7 +7,7 @@
 // den Ersatz der Fallbacks durch ihre Originale durch ein zusätzliches CLI.
 // Alternativ zur Installation des CLIs können die Bilder auch manuell von den URLs
 // heruntergeladen und mittels `image("bild.png")` eingesetzt werden.
-// #prequery.fallback.update(true) // aktivieren, um fallbacks zu aktivieren und ohne assets fortzufahren
+#prequery.fallback.update(true) // deaktivieren, um fallbacks zu deaktivieren und mit den eigentlichen assets fortzufahren
 
 // folgende Dokumententypen sind verfügbar: Paper, TPT3, Expose, Thesis
 // ggf. auch Importe anpassen

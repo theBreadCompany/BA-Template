@@ -5,6 +5,7 @@ entrypoint = "lib.typ"
 authors = ["thebread <https://thetread.dev>"]
 license = "MIT"
 description = "Various documents for the Berufsakademie Rhein-Main."
+repository = "https://git.thebread.dev/thebreadcompany/clean-barm"
 keywords = ["Berufsakademie", "Berufsakademie Rhein-Main"]
 categories = ["report", "thesis", "layout"]
 
