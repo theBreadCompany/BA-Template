@@ -183,44 +183,45 @@
     }
     pagebreak(weak: true)
     pagecounter += 1
-    heading(
-      transl("ListOfFigures"),
-      numbering: none,
-      outlined: true,
-      level: 1,
+    outline(
+      title: heading(
+        transl("ListOfFigures"),
+        numbering: none,
+        outlined: true,
+        level: 1,
+      ),
+      target: figure.where(kind: image),
     )
-    linebreak()
-    outline(title: none, target: figure.where(kind: image))
   }
 
   if (show-list-of-tables) {
     pagebreak(weak: true)
     pagecounter += 1
-    heading(
-      transl("ListOfTables"),
-      numbering: none,
-      outlined: true,
-      level: 1,
+    outline(
+      title: heading(
+        transl("ListOfTables"),
+        numbering: none,
+        outlined: true,
+        level: 1,
+      ),
+      target: figure.where(kind: table),
     )
-    linebreak()
-    outline(title: none, target: figure.where(kind: table))
   }
 
   if (show-list-of-code) {
     pagebreak(weak: true)
     pagecounter += 1
-    heading(numbering: none, outlined: true, transl("ListOfCode"))
-    linebreak()
-    outline(title: none, target: figure.where(kind: raw))
+    outline(
+      title: heading(numbering: none, outlined: true, transl("ListOfCode")),
+      target: figure.where(kind: raw),
+    )
   }
 
   if (acronyms != none) {
     pagebreak(weak: true)
     pagecounter += 1
-    heading(numbering: none, outlined: true, transl("ListOfAcronyms"))
-    linebreak()
     print-index(
-      title: none,
+      title: heading(numbering: none, outlined: true, transl("ListOfAcronyms")),
       row-gutter: 1.5em,
       delimiter: "",
       used-only: true,
@@ -250,14 +251,12 @@
       outlined: true,
       transl("Appendix"),
     )
-    linebreak()
     appendix
   }
 
   if (glossary != none) {
     pagebreak(weak: true)
     heading(numbering: none, outlined: true, transl("Glossary"))
-    linebreak()
     print-glossary(
       glossary,
       disable-back-references: true,
