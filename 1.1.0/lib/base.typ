@@ -87,13 +87,16 @@
     [
       #show: none
       #count(
-        it.note.body.children.filter(e => e.func() != ref).join(""),
+        if it.note.body.has("children") {
+          it.note.body.children.filter(e => e.func() != ref).join("")
+        } else {
+          it.note.body
+        },
         type: "footnote",
       )
     ]
     it
   }
-
 
   show figure: it => if it.kind != "glossarium_entry" { [\ #it \ ] } else { it }
   show figure.where(kind: image): it => {

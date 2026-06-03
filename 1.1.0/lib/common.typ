@@ -1,12 +1,14 @@
 #import "/lib/deps.typ": *
 
 #let show-footnote = state("show-footnote", (true,))
-#let adaptive-footnote(..args) = context if show-footnote.get().last() { footnote(..args) }
+#let adaptive-footnote(..args) = context if show-footnote.get().last() {
+  footnote(..args)
+}
 
 #let clean-footnote(it) = context {
-  show-footnote.update(stack => (..stack,false))
+  show-footnote.update(stack => (..stack, false))
   it
-  show-footnote.update(stack => stack.slice(0,-1))
+  show-footnote.update(stack => stack.slice(0, -1))
 }
 
 #let count(body, ..args) = {
