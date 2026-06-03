@@ -24,7 +24,7 @@
   show-list-of-figures: true,
   show-list-of-tables: true,
   show-list-of-code: true,
-  show-list-of-todos: true,
+  show-list-of-todos: false,
   acronyms: (:),
   appendix: none,
   glossary: (:),
