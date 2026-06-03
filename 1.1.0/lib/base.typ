@@ -241,6 +241,7 @@
   set heading(numbering: none, outlined: false)
 
   set page(numbering: "I")
+  counter(page).update(pagecounter + 2)
   if (appendix != none) {
     pagebreak(weak: true)
     heading(
@@ -252,7 +253,6 @@
     linebreak()
     appendix
   }
-  counter(page).update(pagecounter + 2)
 
   if (glossary != none) {
     pagebreak(weak: true)
