@@ -33,10 +33,10 @@
     }
     body
   }
-  [
-    #show: _count
-    #body
-  ]
+  {
+    show: _count
+    body
+  } 
 }
 
 // wraps every library function that wordometer has to ignore because it doesn't see content from non-typst elements
