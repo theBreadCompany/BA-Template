@@ -41,11 +41,12 @@
 
 // wraps every library function that wordometer has to ignore because it doesn't see content from non-typst elements
 // (well, it sees `content`, but you know what i mean)
-#let (acr, acs, acf, display-def, ..acrostiche-wrapped) = (
+#let (acr, acs, acf, acrpl, acrfullpl, display-def, ..acrostiche-wrapped) = (
   (
     acr: acrostiche.acr,
     acrpl: acrostiche.acrpl,
     acrfull: acrostiche.acrfull,
+    acrfullpl: acrostiche.acrfullpl,
     acrcap: acrostiche.acrcap,
     acrfullcap: acrostiche.acrfullcap,
     acrf: acrostiche.acrf,
