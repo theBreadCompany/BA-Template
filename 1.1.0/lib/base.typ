@@ -174,15 +174,12 @@
     )
   ]
 
-  let pagecounter = 0
-
   if (show-list-of-figures) {
     show outline.entry: it => {
       let new_prefix = transl("FigAcr") + " " + it.prefix().children.at(2)
       it.indented(new_prefix, it.inner())
     }
     pagebreak(weak: true)
-    pagecounter += 1
     outline(
       title: heading(
         transl("ListOfFigures"),
@@ -196,7 +193,6 @@
 
   if (show-list-of-tables) {
     pagebreak(weak: true)
-    pagecounter += 1
     outline(
       title: heading(
         transl("ListOfTables"),
@@ -210,7 +206,6 @@
 
   if (show-list-of-code) {
     pagebreak(weak: true)
-    pagecounter += 1
     outline(
       title: heading(numbering: none, outlined: true, transl("ListOfCode")),
       target: figure.where(kind: raw),
@@ -219,7 +214,6 @@
 
   if (acronyms != none) {
     pagebreak(weak: true)
-    pagecounter += 1
     print-index(
       title: heading(numbering: none, outlined: true, transl("ListOfAcronyms")),
       row-gutter: 1.5em,
@@ -233,6 +227,9 @@
   // Main body.
   set par(justify: true)
   set page(numbering: "1")
+  context {
+
+  let pagecount = counter(page).get()
   counter(page).update(1)
 
   show: word-count
@@ -252,8 +249,7 @@
     appendix
   }
   set page(numbering: "I")
-  counter(page).update(pagecounter + 2)
-
+  counter(page).update(pagecount)
   if (glossary != none) {
     pagebreak(weak: true)
     heading(numbering: none, outlined: true, transl("Glossary"))
@@ -275,6 +271,7 @@
     linebreak()
     bibliography
   }
+}
 
   pagebreak(weak: true)
   set page(numbering: none)
