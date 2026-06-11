@@ -59,7 +59,7 @@
     number-align: end,
   )
   set cite(style: "american-psychological-association", form: "prose")
-  set par(justify: true, linebreaks: "optimized")
+  set par(justify: true, linebreaks: "optimized", leading: 1.5em, spacing: 2.3em)
 
   set linebreak(justify: false)
   set text(
