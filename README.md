@@ -1,7 +1,7 @@
 # clean-barm
 
 Dieses git Repository enthält das [Typst](https://typst.app/) Template für die Ausarbeitungen an der [Berufsakademie Rhein-Main](https://studenten.ba-rm.de/).
-Das ursprüngliche Template wurde von [GolemT](https://github.com/GolemT/ba-template) erstellt, dieses Repository enthält eine vereinheitlichte und überarbeitete Version davon und soll im Typst Universe veröffentlicht werden.
+Das ursprüngliche Template wurde von [GolemT](https://github.com/GolemT/ba-template) erstellt.
 
 Das Repository enthält derzeit Templates für die folgenden Dokumente:
 - Paper (Wissenschaftliches Arbeiten)
@@ -11,16 +11,16 @@ Das Repository enthält derzeit Templates für die folgenden Dokumente:
 
 ## Setup
 
-Allgemein ist das Template mittels `typst init @preview/clean-barm` nutzbar.
+Das Template mittels `typst init @preview/clean-barm` nutzbar.
 
-Für rein lokale Setups und zur Weiterentwicklung
-- Linux: `${XDG_DATA_HOME:-~/.local/share}/typst/packages/local/clean-barm/1.0.0`
-- MacOS: `~/Library/Application Support/typst/packages/local/clean-barm/1.0.0`
-- Windows: `%APPDATA%\typst\packages\local\clean-barm\1.0.0`
+Für lokale Setups und zur Weiterentwicklung
+- Linux: `${XDG_DATA_HOME:-~/.local/share}/typst/packages/local/clean-barm/1.1.0`
+- MacOS: `~/Library/Application Support/typst/packages/local/clean-barm/1.1.0`
+- Windows: `%APPDATA%\typst\packages\local\clean-barm\1.1.0`
 
-geklont und mittels `typst init @local/clean-barm:1.0.0` initialisiert werden
+geklont und mittels `typst init @local/clean-barm:1.1.0` initialisiert werden
 
-Alternativ dazu kann natürlich auch einfach das Repository an einen Wort der Wahl geklont oder von [als zip](https://git.thebread.dev/theBreadCompany/ba-template/archive/main.zip) heruntergeladen und extrahiert werden.
+Alternativ dazu kann natürlich auch einfach das Repository an einen Ort der Wahl geklont oder von [als zip](https://github.com/GolemT/ba-template/archive/main.zip) heruntergeladen und extrahiert werden.
 
 Bei der lokalen Nutzung mittels `typst` erfolgt die Kompilierung weiterhin mittels `typst w main.typ`.
 
@@ -113,8 +113,8 @@ Jede main.typ fängt mit einem Definitionsblock des Templates an. In diesem kön
     ),
     appendix: include "./anhang.typ",
     glossary: (
-      "API": "Application Programming Interface",
-      "Typst": "Eine Markup-Sprache für die Dokumentenerstellung",
+      (key: "API", short: "Application Programming Interface"),
+      (key: "Typst", short: "Eine Markup-Sprache für die Dokumentenerstellung"),
     ),
     bibliography: bibliography(
       title: none,
@@ -376,7 +376,7 @@ Figures umschließen Bilder, Tabellen und Code Snippets. Sie werden gebraucht um
 )
 ```
 
-Content beschreibt hier Bilder, Tabellen oder Code. Inhalt welcher nicht den drei genannten Arten entspricht wird als Bild verstanden und somit ebenfalls gepflegt.
+Content beschreibt hier Bilder, Tabellen oder Code. Inhalt, welcher nicht den drei genannten Arten entspricht, wird als Bild verstanden und somit ebenfalls gepflegt.
 
 Hier finden sich Beispiele für die 3 Arten von Figure:
 
